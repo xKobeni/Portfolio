@@ -30,18 +30,20 @@ export default function AboutPage() {
               Index 03 — About
             </div>
             <h1 className="about-heading">
-              I write code<br />
-              that <em>ships</em>.
+              I code. I create.<br />
+              I <em>learn</em>.
             </h1>
             <p className="about-lede">
-              I&apos;m Adrian Perce, a Fullstack developer and freelancer based in Batangas, Philippines. I build things from the database to the browser, and I ship them too.
+              I&apos;m Adrian Perce, a full-stack developer and freelancer 
+              from the Philippines. I work on both the frontend and backend, 
+              and I enjoy figuring out how all the pieces come together to build a complete application.
             </p>
           </div>
           <div className="about-portrait">
             <div
               className="art-panel"
               style={{
-                background: 'url(/about/me.jpg) center/cover no-repeat',
+                background: 'linear-gradient(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.12)), url(/about/me2.jpg) center 28%/cover no-repeat',
               }}
             />
           </div>
@@ -51,12 +53,12 @@ export default function AboutPage() {
         <div className="about-copy">
           <div>
             <p>
-              When I&apos;m not building client projects, you&apos;ll usually find me
-              experimenting with AI, learning new technologies, or creating
-              small interactive projects <em>just for fun</em>.
+              When I&apos;m not working on client projects, I&apos;m usually experimenting with 
+              AI, learning new technologies, or working on small projects
+               and games that I find <em>interesting</em>.
             </p>
             <p>
-              My goal is simple: create applications that are fast, intuitive, and enjoyable to use.
+              I just like making things that are useful, simple to use, and fun to interact with.
             </p>
           </div>
           <div className="about-facts">
@@ -77,8 +79,8 @@ export default function AboutPage() {
               <span className="fact-v">For freelance work</span>
             </div>
             <div className="fact">
-              <span className="fact-k">Resume</span>
-              <a href="/about/Resume_Adrian Perce.pdf" download className="fact-v" data-cursor>
+              <span className="fact-k">Resume/CV</span>
+              <a href="/about/Adrian_Perce_CV.pdf" download className="fact-v" data-cursor>
                 Download ↓
               </a>
             </div>
@@ -187,6 +189,9 @@ export default function AboutPage() {
             </span>
             <span style={{ fontSize: 14, color: 'var(--muted)' }}>
               Google AI Essentials Specialization
+            </span>
+            <span style={{ fontSize: 14, color: 'var(--muted)' }}>
+              Google IT Automation with Python Professional Certificate
             </span>
           </div>
         </div>
