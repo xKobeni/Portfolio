@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { usePageTransition } from '@/components/PageTransitionContext';
+import { PageBreadcrumb } from '@/components/PageBreadcrumb';
 import { getAllPosts } from '@/lib/posts';
 
 export default function WritingPage() {
@@ -11,17 +12,8 @@ export default function WritingPage() {
   return (
     <div className="view active" id="view-writing">
       <div className="container">
-        <button
-          className="back-link"
-          data-cursor
-          onClick={() => navigate('/', 'Index')}
-          style={{ marginTop: '120px' }}
-        >
-          ← Index
-        </button>
-
-        <div style={{ paddingTop: '24px' }}>
-          <div className="eyebrow">Index 06 — Writing</div>
+        <div className="page-heading">
+          <PageBreadcrumb current="Writing" />
           <h1
             className="project-title"
             style={{ marginTop: '0', fontSize: 'clamp(44px, 7vw, 90px)' }}
@@ -61,7 +53,7 @@ export default function WritingPage() {
           <button
             className="back-link"
             data-cursor
-            onClick={() => navigate('/', 'Index', 'contact')}
+            onClick={() => navigate('/', 'Contact', 'contact')}
           >
             GET IN TOUCH →
           </button>
@@ -69,7 +61,6 @@ export default function WritingPage() {
 
         <footer>
           <span>© 2026 Adrian Perce</span>
-          <span>Index 06</span>
         </footer>
       </div>
     </div>

@@ -1,8 +1,12 @@
 'use client';
 
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import { usePageTransition } from '@/components/PageTransitionContext';
+import { PageBreadcrumb } from '@/components/PageBreadcrumb';
 import { getAllExperiments, ExperimentItem } from '@/lib/experiments';
+
+const experiments = getAllExperiments();
+const categories = ['All', ...Array.from(new Set(experiments.map((exp) => exp.category))).sort()];
 
 const ExperimentCard: React.FC<{ exp: ExperimentItem }> = ({ exp }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -50,7 +54,7 @@ const ExperimentCard: React.FC<{ exp: ExperimentItem }> = ({ exp }) => {
   }, []);
 
   return (
-    <div className="experiment-card reveal">
+    <div className="experiment-card">
       <div className="experiment-canvas-wrap">
         <div className="experiment-gradient" style={{ background: exp.gradient }} />
         <canvas ref={canvasRef} className="experiment-canvas" />
@@ -62,6 +66,7 @@ const ExperimentCard: React.FC<{ exp: ExperimentItem }> = ({ exp }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="experiment-link"
+                aria-label={`GitHub repository for ${exp.title}`}
                 data-cursor
                 onClick={(e) => e.stopPropagation()}
               >
@@ -76,6 +81,7 @@ const ExperimentCard: React.FC<{ exp: ExperimentItem }> = ({ exp }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="experiment-link"
+                aria-label={`Open ${exp.title}`}
                 data-cursor
                 onClick={(e) => e.stopPropagation()}
               >
@@ -106,22 +112,16 @@ const ExperimentCard: React.FC<{ exp: ExperimentItem }> = ({ exp }) => {
 
 export default function LabPage() {
   const { navigate } = usePageTransition();
-  const experiments = getAllExperiments();
+  const [category, setCategory] = useState('All');
+  const visibleExperiments = category === 'All'
+    ? experiments
+    : experiments.filter((exp) => exp.category === category);
 
   return (
     <div className="view active" id="view-lab">
       <div className="container">
-        <button
-          className="back-link"
-          data-cursor
-          onClick={() => navigate('/', 'Index')}
-          style={{ marginTop: '120px' }}
-        >
-          ← Index
-        </button>
-
-        <div style={{ paddingTop: '24px' }}>
-          <div className="eyebrow">Index 05 — R&amp;D</div>
+        <div className="page-heading">
+          <PageBreadcrumb current="R&D" />
           <h1 className="project-title" style={{ marginTop: '0', fontSize: 'clamp(44px, 7vw, 90px)' }}>
             Research &<br />
             <em style={{ color: 'var(--accent)', fontStyle: 'italic' }}>Development</em>
@@ -131,8 +131,28 @@ export default function LabPage() {
           </p>
         </div>
 
-        <div className="experiment-grid">
-          {experiments.map((exp) => (
+        <div className="lab-filters">
+          <div className="lab-filter-options" role="group" aria-label="Filter projects by category">
+            {categories.map((option) => (
+              <button
+                key={option}
+                type="button"
+                aria-pressed={category === option}
+                aria-controls="lab-experiments"
+                onClick={() => setCategory(option)}
+                data-cursor
+              >
+                {option}
+              </button>
+            ))}
+          </div>
+          <span className="lab-filter-count mono" role="status">
+            {visibleExperiments.length} {visibleExperiments.length === 1 ? 'project' : 'projects'}
+          </span>
+        </div>
+
+        <div className="experiment-grid lab-grid" id="lab-experiments">
+          {visibleExperiments.map((exp) => (
             <ExperimentCard key={exp.id} exp={exp} />
           ))}
         </div>
@@ -146,7 +166,6 @@ export default function LabPage() {
 
         <footer>
           <span>© 2026 Adrian Perce</span>
-          <span>Index 05</span>
         </footer>
       </div>
     </div>

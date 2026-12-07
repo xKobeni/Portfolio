@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { usePageTransition } from '@/components/PageTransitionContext';
+import { PageBreadcrumb } from '@/components/PageBreadcrumb';
 import { getAllPlaygroundItems } from '@/lib/playground';
 import { ParticlePhysics } from '@/components/playground/ParticlePhysics';
 import { MazeGenerator } from '@/components/playground/MazeGenerator';
@@ -27,17 +28,8 @@ export default function PlaygroundPage() {
   return (
     <div className="view active" id="view-playground">
       <div className="container">
-        <button
-          className="back-link"
-          data-cursor
-          onClick={() => navigate('/', 'Index')}
-          style={{ marginTop: '120px' }}
-        >
-          ← Index
-        </button>
-
-        <div style={{ paddingTop: '24px' }}>
-          <div className="eyebrow">Index 07 — Playground</div>
+        <div className="page-heading">
+          <PageBreadcrumb current="Playground" />
           <h1 className="project-title" style={{ marginTop: '0', fontSize: 'clamp(44px, 7vw, 90px)' }}>
             Interactive<br />
             <em style={{ color: 'var(--accent)', fontStyle: 'italic' }}>Playground</em>
@@ -82,7 +74,6 @@ export default function PlaygroundPage() {
 
         <footer>
           <span>© 2026 Adrian Perce</span>
-          <span>Index 07</span>
         </footer>
       </div>
 

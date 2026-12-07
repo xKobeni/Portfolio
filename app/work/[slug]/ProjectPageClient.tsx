@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { usePageTransition } from '@/components/PageTransitionContext';
+import { PageBreadcrumb } from '@/components/PageBreadcrumb';
 import { ProjectItem } from '@/lib/projects';
 
 interface ProjectPageClientProps {
@@ -23,21 +24,15 @@ export const ProjectPageClient: React.FC<ProjectPageClientProps> = ({ project, p
 
   return (
     <div className="view active" id={`view-project-${project.id}`}>
-      <div className="container project-head">
-        <button
-          className="back-link"
-          data-cursor
-          onClick={() => navigate('/', 'Index', 'work-list')}
-        >
-          ← All work
-        </button>
-
-        <div className="eyebrow" style={{ marginTop: '36px' }}>
-          {project.category}
-        </div>
+      <div className="container page-heading">
+        <PageBreadcrumb current={project.title} work />
         <h1 className="project-title">{project.title}</h1>
 
         <div className="project-meta">
+          <div className="m-item">
+            <span className="m-k">Category</span>
+            <span className="m-v">{project.category}</span>
+          </div>
           <div className="m-item">
             <span className="m-k">Role</span>
             <span className="m-v">{project.role}</span>

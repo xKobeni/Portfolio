@@ -52,7 +52,7 @@ export const KineticHero: React.FC = () => {
   return (
     <div id="hero">
       <div className="container">
-        <div className="eyebrow">Index 01 — Introduction</div>
+        <div className="eyebrow">Introduction</div>
         <h1 className="hero-head" ref={heroHeadRef} id="heroHead">
           Code that <em>works</em>
           <br />

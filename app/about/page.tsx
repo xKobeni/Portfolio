@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { usePageTransition } from '@/components/PageTransitionContext';
+import { PageBreadcrumb } from '@/components/PageBreadcrumb';
 
 export default function AboutPage() {
   const { navigate } = usePageTransition();
@@ -10,25 +11,14 @@ export default function AboutPage() {
   const backend = ['Node.js', 'PHP', 'Python', 'C++', 'MongoDB', 'MySQL', 'PostgreSQL'];
   const tools = ['Git', 'GitHub', 'Figma', 'Canva', 'Blender', 'Postman', 'AppScript'];
   const gameDev = ['Unreal Engine', 'Godot Engine', 'Unity'];
-  const aiMl = ['Python', 'R', 'TensorFlow', 'PyTorch', 'scikit-learn', 'Keras', 'Prompt Engineering', 'NLP'];
+  const aiMl = ['Python', 'R', 'TensorFlow', 'PyTorch', 'scikit-learn', "AI", 'Prompt Engineering'];
 
   return (
     <div className="view active" id="view-about">
       <div className="container">
-        <button
-          className="back-link"
-          data-cursor
-          onClick={() => navigate('/', 'Index')}
-          style={{ marginTop: '120px' }}
-        >
-          ← Index
-        </button>
-
-        <div className="about-hero">
+        <div className="page-heading about-hero">
           <div>
-            <div className="eyebrow" style={{ marginTop: '16px' }}>
-              Index 03 — About
-            </div>
+            <PageBreadcrumb current="About" />
             <h1 className="about-heading">
               I code. I create.<br />
               I <em>learn</em>.
@@ -89,7 +79,7 @@ export default function AboutPage() {
 
         {/* Frontend */}
         <div className="reveal" style={{ marginTop: '90px' }}>
-          <div className="eyebrow">Index 03.0 — Frontend</div>
+          <div className="eyebrow">Frontend</div>
           <div className="stagger" style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '20px' }}>
             {frontend.map((skill, idx) => (
               <span key={idx} className="skill-pill">{skill}</span>
@@ -99,7 +89,7 @@ export default function AboutPage() {
 
         {/* Backend */}
         <div className="reveal" style={{ marginTop: '48px' }}>
-          <div className="eyebrow">Index 03.1 — Backend</div>
+          <div className="eyebrow">Backend</div>
           <div className="stagger" style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '20px' }}>
             {backend.map((skill, idx) => (
               <span key={idx} className="skill-pill">{skill}</span>
@@ -109,7 +99,7 @@ export default function AboutPage() {
 
         {/* Tools & Design */}
         <div className="reveal" style={{ marginTop: '48px' }}>
-          <div className="eyebrow">Index 03.2 — Tools &amp; Design</div>
+          <div className="eyebrow">Tools &amp; Design</div>
           <div className="stagger" style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '20px' }}>
             {tools.map((skill, idx) => (
               <span key={idx} className="skill-pill">{skill}</span>
@@ -119,7 +109,7 @@ export default function AboutPage() {
 
         {/* Game Development */}
         <div className="reveal" style={{ marginTop: '48px' }}>
-          <div className="eyebrow">Index 03.3 — Game Development</div>
+          <div className="eyebrow">Game Development</div>
           <div className="stagger" style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '20px' }}>
             {gameDev.map((skill, idx) => (
               <span key={idx} className="skill-pill">{skill}</span>
@@ -129,7 +119,7 @@ export default function AboutPage() {
 
         {/* AI & Machine Learning */}
         <div className="reveal" style={{ marginTop: '48px' }}>
-          <div className="eyebrow">Index 03.4 — AI &amp; Machine Learning</div>
+          <div className="eyebrow">AI &amp; Machine Learning</div>
           <div className="stagger" style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '20px' }}>
             {aiMl.map((skill, idx) => (
               <span key={idx} className="skill-pill">{skill}</span>
@@ -139,7 +129,7 @@ export default function AboutPage() {
 
         {/* Timeline */}
         <div className="timeline stagger reveal">
-          <div className="eyebrow">Index 03.5 — Experience</div>
+          <div className="eyebrow">Experience</div>
           <div className="timeline-item">
             <span className="t-year mono">Jun 2025 — Present</span>
             <span className="t-role">Freelance Fullstack Developer</span>
@@ -165,7 +155,7 @@ export default function AboutPage() {
 
         {/* Education */}
         <div className="reveal" style={{ marginTop: '90px' }}>
-          <div className="eyebrow">Index 03.6 — Education</div>
+          <div className="eyebrow">Education</div>
           <div className="timeline stagger" style={{ marginTop: '20px' }}>
             <div className="timeline-item">
               <span className="t-year mono">Aug 2022 — Jul 2026</span>
@@ -179,7 +169,7 @@ export default function AboutPage() {
 
         {/* Certifications */}
         <div className="reveal" style={{ marginTop: '48px' }}>
-          <div className="eyebrow">Index 03.7 — Certifications</div>
+          <div className="eyebrow">Certifications</div>
           <div style={{ marginTop: '20px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <span style={{ fontSize: 14, color: 'var(--muted)' }}>
               Google Project Management Professional Certificate
@@ -201,7 +191,7 @@ export default function AboutPage() {
           <button
             className="back-link"
             data-cursor
-            onClick={() => navigate('/', 'Index', 'contact')}
+            onClick={() => navigate('/', 'Contact', 'contact')}
           >
             LET&apos;S BUILD →
           </button>
@@ -209,7 +199,6 @@ export default function AboutPage() {
 
         <footer>
           <span>© 2026 Adrian Perce</span>
-          <span>Index 03</span>
         </footer>
       </div>
     </div>

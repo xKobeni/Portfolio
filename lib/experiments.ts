@@ -6,6 +6,7 @@ export interface ExperimentItem {
   title: string;
   desc: string;
   tag: string;
+  category: string;
   year: string;
   gradient: string;
   github?: string;

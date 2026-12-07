@@ -10,12 +10,12 @@ export const Header: React.FC = () => {
   return (
     <header>
       <button
-        onClick={() => navigate('/', 'Index')}
+        onClick={() => navigate('/', 'Home')}
         className="logo"
         style={{ background: 'none', border: 'none', color: 'inherit', padding: 0, cursor: 'pointer' }}
         data-cursor
       >
-        AP—
+        AP.
       </button>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>

@@ -17,7 +17,7 @@ const fraunces = Fraunces({
 });
 
 const ibmMono = IBM_Plex_Mono({
-  weight: ['400', '500'],
+  weight: ['400', '500', '700'],
   subsets: ['latin'],
   variable: '--font-mono',
   display: 'swap',

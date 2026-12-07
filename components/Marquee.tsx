@@ -16,21 +16,21 @@ export const Marquee: React.FC = () => {
         <div className="marquee-group">
           {items.map((item, idx) => (
             <span key={`g1-${idx}`}>
-              <em>{item}</em> —{' '}
+              <em>{item}</em>{' '}
             </span>
           ))}
         </div>
         <div className="marquee-group" aria-hidden="true">
           {items.map((item, idx) => (
             <span key={`g2-${idx}`}>
-              <em>{item}</em> —{' '}
+              <em>{item}</em> {' '}
             </span>
           ))}
         </div>
         <div className="marquee-group" aria-hidden="true">
           {items.map((item, idx) => (
             <span key={`g3-${idx}`}>
-              <em>{item}</em> —{' '}
+              <em>{item}</em> {' '}
             </span>
           ))}
         </div>

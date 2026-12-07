@@ -15,7 +15,7 @@ export const MenuOverlay: React.FC = () => {
     <div className={`menu-overlay ${isMenuOpen ? 'open' : ''}`} id="menuOverlay">
       <div className="container">
         <nav className="menu-list">
-          <button onClick={() => handleNav('/', 'Index', 'work-list')} data-cursor>
+          <button onClick={() => handleNav('/', 'Selected Work', 'work-list')} data-cursor>
             Work
           </button>
           <button onClick={() => handleNav('/about', 'About')} data-cursor>
@@ -27,13 +27,13 @@ export const MenuOverlay: React.FC = () => {
           <button onClick={() => handleNav('/playground', 'Playground')} data-cursor>
             Playground
           </button>
-          <button onClick={() => handleNav('/', 'Index', 'contact')} data-cursor>
+          <button onClick={() => handleNav('/', 'Contact', 'contact')} data-cursor>
             Contact
           </button>
         </nav>
         <button
           className="menu-back-top"
-          onClick={() => handleNav('/', 'Index')}
+          onClick={() => handleNav('/', 'Home')}
           data-cursor
         >
           ← Return Home

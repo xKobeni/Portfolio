@@ -17,7 +17,7 @@ export default function HomePage() {
 
       <div className="container">
         <div className="eyebrow reveal" style={{ marginTop: '100px' }}>
-          Index 02 — Selected Work
+          Selected Work
         </div>
 
         <WorkList />
@@ -36,7 +36,7 @@ export default function HomePage() {
 
       <section id="contact">
         <div className="container">
-          <div className="eyebrow reveal">Index 04 — Contact</div>
+          <div className="eyebrow reveal">Contact</div>
           <MagneticEmail />
           <div className="contact-row reveal">
             <a href="https://github.com/xKobeni" target="_blank" rel="noopener noreferrer" data-cursor>
@@ -62,7 +62,7 @@ export default function HomePage() {
           >
             ↑ Back to Top
           </button>
-          <span>Built with care, index-first</span>
+          <span>Built with care</span>
         </div>
       </footer>
     </div>

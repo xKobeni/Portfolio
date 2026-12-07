@@ -57,7 +57,7 @@ export const Loader: React.FC = () => {
       <div className="loader-bar">
         <i style={{ width: `${count}%` }}></i>
       </div>
-      <div className="loader-label">Assembling index</div>
+      <div className="loader-label">Loading portfolio</div>
     </div>
   );
 };
