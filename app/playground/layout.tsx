@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Playground',
-  description: 'Interactive demos, games, and tools — try them out.',
+  title: 'Tools',
+  description: 'Free browser tools for images, colors, files, text, QR codes, and more.',
   openGraph: {
-    title: 'Adrian Perce • Playground',
-    description: 'Interactive demos, games, and tools.',
-    images: [{ url: '/og/playground.svg', width: 1200, height: 630, alt: 'Adrian Perce • Playground' }],
+    title: 'Adrian Perce • Tools',
+    description: 'Free browser tools for images, colors, files, text, QR codes, and more.',
+    images: [{ url: '/og/playground.svg', width: 1200, height: 630, alt: 'Adrian Perce • Tools' }],
   },
 };
 

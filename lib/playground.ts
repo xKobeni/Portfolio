@@ -2,11 +2,9 @@ import playgroundData from '@/data/playground.json';
 
 export interface PlaygroundItem {
   id: string;
-  index: string;
   title: string;
   desc: string;
-  tag: string;
-  gradient: string;
+  sample?: string;
 }
 
 export const getAllPlaygroundItems = (): PlaygroundItem[] => {

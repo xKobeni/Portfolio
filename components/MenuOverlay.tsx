@@ -24,8 +24,8 @@ export const MenuOverlay: React.FC = () => {
           <button onClick={() => handleNav('/lab', 'R&D')} data-cursor>
             R&D
           </button>
-          <button onClick={() => handleNav('/playground', 'Playground')} data-cursor>
-            Playground
+          <button onClick={() => handleNav('/playground', 'Tools')} data-cursor>
+            Tools
           </button>
           <button onClick={() => handleNav('/', 'Contact', 'contact')} data-cursor>
             Contact
