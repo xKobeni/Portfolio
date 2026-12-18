@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Lab',
+  title: 'R&D',
   description: 'Research and development — AI experiments, tools, games, and developer utilities by Adrian Perce.',
   openGraph: {
     title: 'Adrian Perce • R&D',

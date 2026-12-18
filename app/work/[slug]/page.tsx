@@ -15,14 +15,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: project.title,
     description: project.overview,
     openGraph: {
-      title: `${project.title} — Adrian Perce`,
+      title: `Adrian Perce • ${project.title}`,
       description: project.overview,
       images: [
         {
           url: project.coverImage || '/og/default.svg',
-          width: 1200,
-          height: 630,
-          alt: project.title,
+          alt: project.coverImageAlt ?? project.title,
         },
       ],
     },

@@ -33,7 +33,7 @@
     "year": "2026",
     "gradient": "linear-gradient(135deg,#6B6F68,#3355FF)",
     "github": "https://github.com/xKobeni/Aika-Ascend",
-    "live": "https://aikaascend.vercel.app/"
+    "live": "https://aika-ascend.vercel.app/"
   },
   {
     "id": "aika-prompta",
@@ -190,5 +190,41 @@
     "gradient": "linear-gradient(135deg,#172A57,#6179AA)",
     "github": "https://github.com/xKobeni/Skyfront",
     "live": "https://skyfront-seven.vercel.app/"
+  },
+  {
+    "id": "royal-budgeting-companion",
+    "index": "17",
+    "title": "Royal Budgeting Companion",
+    "desc": "A modern, offline-first personal budgeting and financial literacy mobile app designed for the Royal British College community.",
+    "tag": "React-Native, Expo — Personal Finance",
+    "category": "Apps",
+    "year": "2026",
+    "gradient": "linear-gradient(135deg,#6B6F68,#3355FF)",
+    "github": "https://github.com/xKobeni/royal-budgeting-companion",
+    "live": "https://rbc-website-kappa.vercel.app/"
+  },
+  {
+    "id": "discover-lipa",
+    "index": "18",
+    "title": "Discover Lipa City",
+    "desc": "Discover Lipa City is a frontend-only academic tourism PWA prototype that showcases the city's cultural and historical landmarks.",
+    "tag": "Next.js, Expo — Tourism",
+    "category": "Apps",
+    "year": "2026",
+    "gradient": "linear-gradient(135deg,#12141A,#8FA0FF)",
+    "github": "",
+    "live": "https://discover-lipa.vercel.app/"
+  },
+  {
+    "id": "everestiq",
+    "index": "19",
+    "title": "EverestIQ",
+    "desc": "EverestIQ is a machine learning platform for predicting risks in Himalayan expeditions.",
+    "tag": "Python, Flask, Scikit-learn, Pandas — Data / ML",
+    "category": "Data / ML",
+    "year": "2025",
+    "gradient": "linear-gradient(135deg,#3355FF,#8FA0FF)",
+    "github": "https://github.com/xKobeni/EverestIQ",
+    "live": ""
   }
 ]

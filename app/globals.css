@@ -730,13 +730,22 @@ body.menu-open .marquee-track {
   transform: translate(-50%, -50%) scale(.92);
   transition: opacity .35s var(--ease), transform .35s var(--ease);
   z-index: 300;
-  overflow: hidden;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
 }
 
 .work-cover.visible {
   opacity: 1;
   transform: translate(-50%, -50%) scale(1);
+}
+
+.work-cover img {
+  object-fit: contain;
+  filter: drop-shadow(0 12px 20px rgba(0,0,0,0.18));
+}
+
+.work-cover .swatch {
+  border-radius: inherit;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
 }
 
 .work-cover .swatch, .art-panel {
@@ -989,6 +998,18 @@ footer {
   border-radius: 4px;
   position: relative;
   overflow: hidden;
+}
+
+.project-screenshot {
+  max-width: 820px;
+  height: auto;
+  margin-inline: auto;
+}
+
+.project-screenshot img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .project-nav {

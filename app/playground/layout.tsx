@@ -4,9 +4,9 @@ export const metadata: Metadata = {
   title: 'Playground',
   description: 'Interactive demos, games, and tools — try them out.',
   openGraph: {
-    title: 'Playground — Adrian Perce',
+    title: 'Adrian Perce • Playground',
     description: 'Interactive demos, games, and tools.',
-    images: [{ url: '/og/playground.svg', width: 1200, height: 630, alt: 'Playground — Adrian Perce' }],
+    images: [{ url: '/og/playground.svg', width: 1200, height: 630, alt: 'Adrian Perce • Playground' }],
   },
 };
 

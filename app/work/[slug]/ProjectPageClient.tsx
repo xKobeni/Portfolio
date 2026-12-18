@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { usePageTransition } from '@/components/PageTransitionContext';
 import { PageBreadcrumb } from '@/components/PageBreadcrumb';
 import { ProjectItem } from '@/lib/projects';
@@ -14,13 +15,8 @@ interface ProjectPageClientProps {
 export const ProjectPageClient: React.FC<ProjectPageClientProps> = ({ project, prev, next }) => {
   const { navigate } = usePageTransition();
 
-  const coverStyle = project.coverImage
-    ? { background: `url(${project.coverImage}) center/cover no-repeat` }
-    : { background: project.coverGradient };
-
-  const stripStyle = project.stripImage
-    ? { background: `url(${project.stripImage}) center/cover no-repeat` }
-    : { background: project.stripGradient };
+  const imageSizes = '(max-width: 600px) calc(100vw - 44px), (max-width: 900px) calc(100vw - 80px), 820px';
+  const fallbackImageSize = { width: 1600, height: 800 };
 
   return (
     <div className="view active" id={`view-project-${project.id}`}>
@@ -76,8 +72,17 @@ export const ProjectPageClient: React.FC<ProjectPageClientProps> = ({ project, p
           )}
         </div>
 
-        <div className="project-cover">
-          <div className="art-panel" style={coverStyle} />
+        <div className={project.coverImage ? 'project-cover project-screenshot' : 'project-cover'}>
+          {project.coverImage ? (
+            <Image
+              src={project.coverImage}
+              alt={project.coverImageAlt ?? project.title}
+              {...(project.coverImageSize ?? fallbackImageSize)}
+              sizes={imageSizes}
+            />
+          ) : (
+            <div className="art-panel" style={{ background: project.coverGradient }} />
+          )}
         </div>
 
         <div className="project-body">
@@ -98,8 +103,17 @@ export const ProjectPageClient: React.FC<ProjectPageClientProps> = ({ project, p
           </div>
         </div>
 
-        <div className="project-strip">
-          <div className="art-panel" style={stripStyle} />
+        <div className={project.stripImage ? 'project-strip project-screenshot' : 'project-strip'}>
+          {project.stripImage ? (
+            <Image
+              src={project.stripImage}
+              alt={project.stripImageAlt ?? project.title}
+              {...(project.stripImageSize ?? fallbackImageSize)}
+              sizes={imageSizes}
+            />
+          ) : (
+            <div className="art-panel" style={{ background: project.stripGradient }} />
+          )}
         </div>
 
         <div className="project-block" style={{ marginTop: '80px' }}>

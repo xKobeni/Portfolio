@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { usePageTransition } from './PageTransitionContext';
 import { getAllProjects, ProjectItem } from '@/lib/projects';
 
@@ -58,20 +59,20 @@ export const WorkList: React.FC = () => {
         <div
           className={`work-cover ${coverVisible ? 'visible' : ''}`}
           id="workCover"
+          aria-hidden="true"
           style={{
-            left: `${coverPos.x}px`,
-            top: `${coverPos.y}px`,
+            left: `clamp(178px, ${coverPos.x}px, calc(100% - 178px))`,
+            top: `clamp(118px, ${coverPos.y}px, calc(100% - 118px))`,
           }}
         >
-          <div
-            className="swatch"
-            id="workSwatch"
-            style={{
-              background: activeProject?.coverImage
-                ? `url(${activeProject.coverImage}) center/cover no-repeat`
-                : activeProject?.coverGradient || projects[0]?.coverGradient,
-            }}
-          />
+          {activeProject?.coverImage ? (
+            <Image src={activeProject.coverImage} alt="" fill sizes="340px" loading="eager" />
+          ) : (
+            <div
+              className="swatch"
+              style={{ background: activeProject?.coverGradient || projects[0]?.coverGradient }}
+            />
+          )}
         </div>
       )}
     </div>

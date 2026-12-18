@@ -13,8 +13,12 @@ export interface ProjectItem {
   desc: string;
   coverGradient: string;
   coverImage?: string;
+  coverImageSize?: { width: number; height: number };
+  coverImageAlt?: string;
   stripGradient: string;
   stripImage?: string;
+  stripImageSize?: { width: number; height: number };
+  stripImageAlt?: string;
   overview: string;
   approach: string[];
   outcome: string;

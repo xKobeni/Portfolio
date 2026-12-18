@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
     default: 'Adrian Perce • Portfolio',
-    template: '%s — Adrian Perce',
+    template: 'Adrian Perce • %s',
   },
   description:
     'Fullstack developer and freelancer building things from the database to the browser. Based in Batangas, PH.',

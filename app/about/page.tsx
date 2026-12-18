@@ -11,7 +11,7 @@ export default function AboutPage() {
   const backend = ['Node.js', 'PHP', 'Python', 'C++', 'MongoDB', 'MySQL', 'PostgreSQL'];
   const tools = ['Git', 'GitHub', 'Figma', 'Canva', 'Blender', 'Postman', 'AppScript'];
   const gameDev = ['Unreal Engine', 'Godot Engine', 'Unity'];
-  const aiMl = ['Python', 'R', 'TensorFlow', 'PyTorch', 'scikit-learn', "AI", 'Prompt Engineering'];
+  const aiMl = ['Python', 'R', 'TensorFlow', 'scikit-learn', "AI", 'Prompt Engineering'];
 
   return (
     <div className="view active" id="view-about">
