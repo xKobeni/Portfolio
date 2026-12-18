@@ -1147,6 +1147,21 @@ footer {
   overflow: hidden;
 }
 
+.lab-card-media {
+  height: auto;
+  max-height: 184px;
+  aspect-ratio: 2 / 1;
+}
+
+.lab-card-preview {
+  position: absolute;
+  inset: 12px 16px;
+}
+
+.lab-card-preview img {
+  object-fit: contain;
+}
+
 .experiment-gradient {
   position: absolute;
   inset: 0;
@@ -1199,15 +1214,24 @@ footer {
 }
 
 .experiment-links {
-  position: absolute;
-  bottom: 12px;
-  right: 12px;
+  margin-left: auto;
   display: flex;
   gap: 8px;
   opacity: 0;
   transform: translateY(8px);
   transition: opacity .3s var(--ease), transform .3s var(--ease);
   z-index: 2;
+}
+
+.lab-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.lab-card-footer .experiment-meta {
+  flex-wrap: wrap;
 }
 
 .experiment-card:hover .experiment-links,

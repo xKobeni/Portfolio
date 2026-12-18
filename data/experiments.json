@@ -1,6 +1,7 @@
 [
   {
     "id": "elevenlabs-assistant",
+    "image": "/R&D/voiceai.png",
     "index": "01",
     "title": "AI Voice Assistant",
     "desc": "A Python voice assistant powered by ElevenLabs with tool calling for web search, notes, Spotify, YouTube, email, and desktop media controls.",
@@ -13,6 +14,7 @@
   },
   {
     "id": "bahala-na-bot",
+    "image": "/R&D/bahalanabot.png",
     "index": "02",
     "title": "Bahala-na-Bot",
     "desc": "An AI decision-making assistant that helps users overcome indecision through guided suggestions and conversational reasoning.",
@@ -25,6 +27,7 @@
   },
   {
     "id": "aika-ascend",
+    "image": "/R&D/aikaascend.png",
     "index": "03",
     "title": "Aika Ascend",
     "desc": "A gamified fitness companion featuring daily quests, achievements, activity tracking, and local-first progress management.",
@@ -37,6 +40,7 @@
   },
   {
     "id": "aika-prompta",
+    "image": "/R&D/prompta.png",
     "index": "04",
     "title": "Aika Prompta",
     "desc": "A minimalist platform where AI artists share, discover, and remix prompts alongside high-quality generated images and videos.",
@@ -49,6 +53,7 @@
   },
   {
     "id": "aika-apiverse",
+    "image": "/R&D/apiverse.png",
     "index": "05",
     "title": "AIKA APIVerse",
     "desc": "A searchable directory for discovering, comparing, and testing free public APIs in seconds.",
@@ -61,6 +66,7 @@
   },
   {
     "id": "aika-cinek",
+    "image": "/R&D/cinek.png",
     "index": "06",
     "title": "Aika CineK",
     "desc": "A cinematic discovery platform for Korean dramas and films with watchlists and beautifully designed browsing experiences.",
@@ -73,6 +79,7 @@
   },
   {
     "id": "aika-keys",
+    "image": "/R&D/aikakey.png",
     "index": "07",
     "title": "Aika Keys",
     "desc": "An interactive MIDI piano visualizer with synchronized sheet music, real-time feedback, and customizable sound presets.",
@@ -85,6 +92,7 @@
   },
   {
     "id": "ukay-prototype",
+    "hidden": true,
     "index": "08",
     "title": "Ukay",
     "desc": "A PSX-inspired first-person horror prototype built in Godot featuring memory resonance mechanics and modular level systems.",
@@ -97,6 +105,7 @@
   },
   {
     "id": "focus-blocker",
+    "image": "/R&D/focus.png",
     "index": "09",
     "title": "AI Focus Blocker",
     "desc": "A Chrome extension that blocks distracting websites while synchronizing with an AI-powered productivity workflow.",
@@ -109,6 +118,7 @@
   },
   {
     "id": "job-acceptance-predictor",
+    "image": "/R&D/jobprediction.png",
     "index": "10",
     "title": "Job Acceptance Predictor",
     "desc": "A machine learning application that predicts hiring outcomes from candidate profiles and visualizes influential features.",
@@ -121,6 +131,7 @@
   },
   {
     "id": "nutrimate",
+    "image": "/R&D/nutimate.png",
     "index": "11",
     "title": "NutriMate",
     "desc": "A Flask-powered meal planner that combines nutrition tracking with machine learning to generate personalized meal recommendations.",
@@ -133,6 +144,7 @@
   },
   {
     "id": "ojt-tracker-lab",
+    "image": "/R&D/ojt.png",
     "index": "12",
     "title": "OJT Tracker",
     "desc": "A streamlined internship tracker for organizing applications, documenting daily progress, and monitoring OJT requirements.",
@@ -145,6 +157,7 @@
   },
   {
     "id": "chainsaw-man-archive",
+    "image": "/R&D/csm.png",
     "index": "13",
     "title": "Chainsaw Man Archive",
     "desc": "An interactive Chainsaw Man fan archive covering characters, devils, story arcs, locations, and manga volumes.",
@@ -157,6 +170,7 @@
   },
   {
     "id": "ascii-bloom",
+    "image": "/R&D/ascii.png",
     "index": "14",
     "title": "Ascii-Bloom",
     "desc": "A WebGL app for creating, customizing, and sharing interactive 3D flowers made from ASCII characters.",
@@ -169,6 +183,7 @@
   },
   {
     "id": "pondo",
+    "image": "/R&D/pondo.png",
     "index": "15",
     "title": "Pondo",
     "desc": "A local-first family finance tracker for shared funds, wallets, spending, and budgets.",
@@ -181,6 +196,7 @@
   },
   {
     "id": "skyfront",
+    "image": "/R&D/skyfront.png",
     "index": "16",
     "title": "Skyfront",
     "desc": "A browser-based aircraft shoot ’em up with a story campaign, unlockable aircraft, and multiple game modes.",
@@ -193,6 +209,7 @@
   },
   {
     "id": "royal-budgeting-companion",
+    "image": "/R&D/rbc.png",
     "index": "17",
     "title": "Royal Budgeting Companion",
     "desc": "A modern, offline-first personal budgeting and financial literacy mobile app designed for the Royal British College community.",
@@ -205,6 +222,7 @@
   },
   {
     "id": "discover-lipa",
+    "image": "/R&D/discoverlipa.png",
     "index": "18",
     "title": "Discover Lipa City",
     "desc": "Discover Lipa City is a frontend-only academic tourism PWA prototype that showcases the city's cultural and historical landmarks.",
@@ -217,6 +235,7 @@
   },
   {
     "id": "everestiq",
+    "image": "/R&D/everestiq.png",
     "index": "19",
     "title": "EverestIQ",
     "desc": "EverestIQ is a machine learning platform for predicting risks in Himalayan expeditions.",

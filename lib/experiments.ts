@@ -9,6 +9,8 @@ export interface ExperimentItem {
   category: string;
   year: string;
   gradient: string;
+  image?: string;
+  hidden?: boolean;
   github?: string;
   live?: string;
 }
