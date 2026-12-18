@@ -1160,7 +1160,91 @@ footer {
   inset: 0;
 }
 
+button.lab-card-preview {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
 .lab-card-preview img {
+  object-fit: contain;
+}
+
+.lab-card-preview:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.lab-image-cue {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 7px 11px;
+  white-space: nowrap;
+  border-radius: 4px;
+  background: rgba(18, 20, 26, .92);
+  color: #eff1ec;
+  font-size: 12px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lab-image-cue { opacity: 0; }
+
+  .lab-card-preview:hover .lab-image-cue,
+  .lab-card-preview:focus-visible .lab-image-cue { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lab-image-cue { transition: opacity .2s var(--ease); }
+}
+
+.tool-dialog.lab-image-dialog {
+  width: min(1160px, calc(100% - 32px), 145dvh);
+  border: 0;
+  border-radius: 4px;
+  box-shadow: 0 10px 32px rgba(18, 20, 26, .12);
+}
+
+.tool-dialog.lab-image-dialog::backdrop {
+  background: color-mix(in srgb, var(--bg) 20%, transparent);
+  backdrop-filter: blur(3px);
+}
+
+.lab-image-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+  padding: 8px clamp(12px, 2vw, 22px);
+}
+
+.lab-image-caption .experiment-title {
+  margin: 0;
+  font-size: clamp(21px, 2.4vw, 29px);
+  line-height: 1.2;
+}
+
+.lab-image-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+
+.lab-image-original {
+  min-height: 44px;
+}
+
+.lab-image-full {
+  position: relative;
+  aspect-ratio: 2 / 1;
+  max-height: 68dvh;
+  background: var(--surface);
+}
+
+.lab-image-full img {
   object-fit: contain;
 }
 

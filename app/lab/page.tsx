@@ -10,7 +10,9 @@ import { getAllExperiments, ExperimentItem } from '@/lib/experiments';
 const experiments = getAllExperiments().filter((exp) => !exp.hidden);
 const categories = ['All', ...Array.from(new Set(experiments.map((exp) => exp.category))).sort()];
 
-const ExperimentCard: React.FC<{ exp: ExperimentItem }> = ({ exp }) => {
+type ImageViewerProps = { onViewImage?: (exp: ExperimentItem) => void };
+
+const ExperimentCard: React.FC<{ exp: ExperimentItem } & ImageViewerProps> = ({ exp, onViewImage }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -55,13 +57,30 @@ const ExperimentCard: React.FC<{ exp: ExperimentItem }> = ({ exp }) => {
     return () => cancelAnimationFrame(frame);
   }, []);
 
+  const thumbnail = exp.image && (
+    <Image src={exp.image} alt="" fill sizes="(max-width: 384px) calc(100vw - 44px), 340px" />
+  );
+
   return (
     <article className="lab-card">
       <div className="experiment-canvas-wrap lab-card-media">
-        {exp.image ? (
-          <div className="lab-card-preview">
-            <Image src={exp.image} alt="" fill sizes="(max-width: 384px) calc(100vw - 44px), 340px" />
-          </div>
+        {thumbnail && onViewImage ? (
+          <button
+            type="button"
+            className="lab-card-preview"
+            aria-label={`View image for ${exp.title}`}
+            aria-haspopup="dialog"
+            aria-controls="lab-image-dialog"
+            onClick={(event) => {
+              event.currentTarget.focus({ preventScroll: true });
+              onViewImage(exp);
+            }}
+          >
+            {thumbnail}
+            <span className="lab-image-cue mono" aria-hidden="true">View image ↗</span>
+          </button>
+        ) : thumbnail ? (
+          <div className="lab-card-preview">{thumbnail}</div>
         ) : (
           <>
             <div className="experiment-gradient" style={{ background: exp.gradient }} />
@@ -114,10 +133,21 @@ const ExperimentCard: React.FC<{ exp: ExperimentItem }> = ({ exp }) => {
 export default function LabPage() {
   const { navigate } = usePageTransition();
   const [category, setCategory] = useState('All');
+  const [preview, setPreview] = useState<ExperimentItem | null>(null);
+  const imageViewer: ImageViewerProps = {
+    // onViewImage: setPreview,
+  };
   const gridRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const pressedBackdrop = useRef(false);
   const visibleExperiments = category === 'All'
     ? experiments
     : experiments.filter((exp) => exp.category === category);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (preview && dialog && !dialog.open) dialog.showModal();
+  }, [preview]);
 
   useEffect(() => {
     const grid = gridRef.current;
@@ -171,7 +201,7 @@ export default function LabPage() {
 
         <div ref={gridRef} className="experiment-grid lab-grid" id="lab-experiments">
           {visibleExperiments.map((exp) => (
-            <ExperimentCard key={exp.id} exp={exp} />
+            <ExperimentCard key={exp.id} exp={exp} {...imageViewer} />
           ))}
         </div>
 
@@ -186,6 +216,43 @@ export default function LabPage() {
           <span>© 2026 Adrian Perce</span>
         </footer>
       </div>
+      {imageViewer.onViewImage && <dialog
+        id="lab-image-dialog"
+        className="tool-dialog lab-image-dialog"
+        ref={dialogRef}
+        aria-labelledby="lab-image-title"
+        onClose={() => setPreview(null)}
+        onPointerDown={(event) => { pressedBackdrop.current = event.target === event.currentTarget; }}
+        onClick={(event) => {
+          const pressedOutside = pressedBackdrop.current;
+          pressedBackdrop.current = false;
+          if (!pressedOutside || event.target !== event.currentTarget) return;
+
+          const { left, right, top, bottom } = event.currentTarget.getBoundingClientRect();
+          if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
+            event.currentTarget.close();
+          }
+        }}
+      >
+        {preview?.image && (
+          <>
+            <div className="lab-image-full">
+              <Image src={preview.image} alt={`Screenshot of ${preview.title}`} fill sizes="(max-width: 1192px) calc(100vw - 32px), 1160px" loading="eager" />
+            </div>
+            <div className="lab-image-caption">
+              <h2 className="experiment-title" id="lab-image-title">{preview.title}</h2>
+              <div className="lab-image-actions">
+                <button className="project-link tool-dialog-close" type="button" onClick={() => dialogRef.current?.close()}>
+                  Close <span aria-hidden="true">×</span>
+                </button>
+                <a className="project-link lab-image-original" href={preview.image} target="_blank" rel="noopener noreferrer">
+                  Open original <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </>
+        )}
+      </dialog>}
     </div>
   );
 }
