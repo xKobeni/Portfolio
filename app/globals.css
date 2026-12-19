@@ -1446,6 +1446,11 @@ button.lab-card-preview {
   max-width: 440px;
 }
 
+.about-name {
+  color: var(--accent);
+  font-style: italic;
+}
+
 .about-copy {
   margin-top: 90px;
   display: grid;
