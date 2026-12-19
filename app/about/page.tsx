@@ -24,7 +24,7 @@ export default function AboutPage() {
               I <em>learn</em>.
             </h1>
             <p className="about-lede">
-              I&apos;m Adrian Perce, a full-stack developer and freelancer 
+              I&apos;m John Adrian F. Perce, a full-stack developer and freelancer 
               from the Philippines. I work on both the frontend and backend, 
               and I enjoy figuring out how all the pieces come together to build a complete application.
             </p>
