@@ -1,12 +1,15 @@
 import { useState } from 'react';
 import { download, useToolTask } from './tool-helpers';
 
-function TextOutput({ value, filename }: { value: string; filename: string }) {
+export function TextOutput({ value, filename, onChange }: { value: string; filename: string; onChange?: (value: string) => void }) {
   const { message, busy, run, setMessage } = useToolTask();
 
   return (
     <>
-      <label>Output<textarea value={value} readOnly rows={5} /></label>
+      <label>Output<textarea value={value} readOnly={!onChange} onChange={onChange && ((event) => {
+        onChange(event.target.value);
+        setMessage('');
+      })} rows={5} /></label>
       <div className="playground-demo-actions">
         <button className="playground-btn-sm" disabled={!value || busy} onClick={() => void run(async () => {
           try {

@@ -50,5 +50,23 @@
     "title": "QR Code Generator",
     "desc": "Turn text or a link into a themed QR code and export PNG or SVG.",
     "sample": "QR"
+  },
+  {
+    "id": "spelling-corrector",
+    "title": "Spelling Corrector",
+    "desc": "Check English spelling and review suggested corrections before copying the result.",
+    "sample": "teh → the"
+  },
+  {
+    "id": "image-to-text",
+    "title": "Image to Text",
+    "desc": "Extract editable English text from screenshots, scans, and photos.",
+    "sample": "IMG → TXT"
+  },
+  {
+    "id": "screenshot-redactor",
+    "title": "Screenshot Redactor",
+    "desc": "Cover private details or add translucent highlights, then export a flattened PNG.",
+    "sample": "Aa → ███"
   }
 ]

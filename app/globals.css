@@ -1834,6 +1834,42 @@ html:has(.tool-dialog[open]) {
 .utility-fields textarea { resize: vertical; }
 .utility-fields :is(input, textarea)::placeholder { color: var(--muted); opacity: 1; }
 
+.redactor-stage {
+  position: relative;
+  margin-inline: auto;
+  outline: 1px solid var(--surface);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+
+.redactor-stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.redactor-block {
+  position: absolute;
+  pointer-events: none;
+}
+
+.redactor-block-selected {
+  outline: 2px dashed var(--accent);
+  outline-offset: -2px;
+}
+
+.redactor-coordinates {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+  justify-items: start;
+}
+
+.redactor-coordinates .utility-columns {
+  justify-self: stretch;
+}
+
 .utility-columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

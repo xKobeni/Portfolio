@@ -17,6 +17,9 @@ const toolComponents: Record<string, ComponentType> = {
   'file-converter': dynamic(() => import('@/components/playground/TextUtilities').then((module) => module.FileConverter)),
   'text-cleaner': dynamic(() => import('@/components/playground/TextUtilities').then((module) => module.TextCleaner)),
   'qr-generator': dynamic(() => import('@/components/playground/QrGenerator').then((module) => module.QrGenerator)),
+  'spelling-corrector': dynamic(() => import('@/components/playground/LanguageUtilities').then((module) => module.SpellingCorrector)),
+  'image-to-text': dynamic(() => import('@/components/playground/LanguageUtilities').then((module) => module.ImageToText)),
+  'screenshot-redactor': dynamic(() => import('@/components/playground/ScreenshotRedactor').then((module) => module.ScreenshotRedactor)),
 };
 
 export default function ToolsPage() {
